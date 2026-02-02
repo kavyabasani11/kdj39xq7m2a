@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dineeeesh 🖤</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #000000, #111111, #1a1a1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  padding: 42px;
+  border-radius: 22px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 35px 70px rgba(0,0,0,0.6);
+  color: #f5f5f5;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 16px;
+  color: #cccccc;
+  min-height: 24px;
+}
+
+
+button {
+  margin-top: 22px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.yes {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 12px rgba(255,255,255,0.4);
+  position: relative;
+  z-index: 1;
+  transition: box-shadow 0.3s ease;
+}
+
+.yes:hover {
+  transform: scale(1.15);
+}
+
+.no {
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+  position: relative;
+}
+
+.hearts, .confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+  color: #ff2d55;;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 12px rgba(255,255,255,0.4); }
+  50%  { box-shadow: 0 0 28px rgba(255,255,255,0.85); }
+  100% { box-shadow: 0 0 12px rgba(255,255,255,0.4); }
+}
+
+.yes.pulse {
+  animation: pulse 1.8s infinite;
+}
+
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  z-index: 5;
+  padding: 30px;
+}
+
+.overlay h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 18px;
+  color: #dddddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Hello Dinnuu Babyyyy 🖤</h1>
+<p>Out of everything in this world,</p>
+<p>YOU are my favorite place to be.</p>
+<p>I just wanted to ask you something special........</p>
+
+ <h1>Will you be my Valentine?❤️</h1>
+  <p id="subQuestion"></p>
+
+  <button class="yes" onclick="yesClicked()">YESSSSSSSS!! ❤️</button>
+  <button class="no" onclick="noClicked()">NO 🙈</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="overlay" id="overlay">
+  <div>
+    <h1>YAYYYYY ❤️</h1>
+    <p>Happy Valentine’s Day, Dinnuuu Babyyyy ❤️</p>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 22 + 14 + "px";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+/* WORKING multi-NO logic using URL */
+const followUps = [
+  "",
+  "Are you sure? 🥺",
+  "Still no? 🥲",
+  "Think again 😌",
+  "Really really sure?",
+  "Hmm… interesting choice 🤨",
+  "I feel like you didn’t mean that 🙈",
+  "Let’s pretend you misclicked 😏",
+  "Okay but hear me out 🖤",
+  "You KNOW this is cute 😭",
+  "Still saying no??",
+  "I admire your confidence 😂",
+  "This is getting suspicious 🤔",
+  "Blink twice if you meant YES 👀",
+  "I’m not tired of asking 😌",
+  "Are you enjoying clicking NO?",
+  "Because I can do this all day 😤",
+  "You’re smiling right now, aren’t you 😏",
+  "Okay now you’re just teasing me",
+  "I’m still asking politely 🖤",
+  "This is your sign ✨",
+  "The YES button misses you 🥺",
+  "Last last chance… maybe",
+  "I’ll wait 🙃",
+  "No pressure but… YES?",
+  "Fine. I’m still here 😌",
+  "We both know how this ends ❤️",
+  "Just click YES already 🙈",
+  "I promise it’s worth it 🖤",
+  "Okay this is iconic now 😂",
+  "You’re really testing me huh",
+  "I respect the commitment",
+  "But I’m not giving up 😏",
+  "This is fate speaking ✨",
+  "Destiny says YES",
+  "Universe agrees with me 🌙",
+  "Heart says YES ❤️",
+  "Brain says YES 😌",
+  "You’re still here so…",
+  "YES is right there 👀❤️",
+  "I knew you’d come this far 😏",
+  "Go on… click it 🖤"
+];
+
+const params = new URLSearchParams(window.location.search);
+let step = parseInt(params.get("step")) || 0;
+
+document.getElementById("subQuestion").innerText =
+  followUps[Math.min(step, followUps.length - 1)];
+
+function noClicked() {
+  step++;
+  window.location.href = window.location.pathname + "?step=" + step;
+}
+
+// YES button glow grows with NO clicks
+const yesBtn = document.querySelector(".yes");
+
+if (yesBtn) {
+  const glow = Math.min(step * 4, 30);
+  yesBtn.style.boxShadow = `0 0 ${12 + glow}px rgba(255,255,255,0.6)`;
+
+  if (step > 2) {
+    yesBtn.classList.add("pulse");
+  }
+}
+
+
+// HEART SPEED BASED ON NO CLICKS
+let heartSpeed = 500;
+if (step > 5) heartSpeed = 350;
+if (step > 10) heartSpeed = 220;
+if (step > 20) heartSpeed = 150;
+
+setInterval(createHeart, heartSpeed);
+
+function yesClicked() {
+  document.getElementById("music").play();
+  document.getElementById("overlay").style.display = "flex";
+  history.replaceState({}, "", window.location.pathname); // reset URL
+}
+</script>
+
+
+</body>
+</html>
